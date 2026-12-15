@@ -76,57 +76,63 @@ private fun SidebarSettingsContent(
             }
         )
     } else {
-        Scaffold(
-            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            topBar = {
-                LargeTopAppBar(
-                    title = {
-                        Text(
-                            text = stringResource(R.string.sidebar_label),
-                            modifier = Modifier.padding(start = 8.dp)
+        HalcyonBlurTargetBox(
+            modifier = Modifier.fillMaxSize(),
+            content = {
+                Scaffold(
+                    modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    topBar = {
+                        LargeTopAppBar(
+                            title = {
+                                Text(
+                                    text = stringResource(R.string.sidebar_label),
+                                    modifier = Modifier.padding(start = 8.dp)
+                                )
+                            },
+                            navigationIcon = {
+                                Box(modifier = Modifier.padding(start = 12.dp)) {
+                                    FilledTonalIconButton(
+                                        onClick = { /* Handle back or exit */ },
+                                        shape = IconButtonDefaults.smallRoundShape,
+                                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                            contentColor = MaterialTheme.colorScheme.onSurface
+                                        )
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                                            contentDescription = null
+                                        )
+                                    }
+                                }
+                            },
+                            scrollBehavior = scrollBehavior,
+                            colors = TopAppBarDefaults.largeTopAppBarColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                titleContentColor = MaterialTheme.colorScheme.onSurface,
+                                navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+                                actionIconContentColor = MaterialTheme.colorScheme.onSurface
+                            )
                         )
-                    },
-                    navigationIcon = {
-                        Box(modifier = Modifier.padding(start = 12.dp)) {
-                            FilledTonalIconButton(
-                                onClick = { /* Handle back or exit */ },
-                                shape = IconButtonDefaults.smallRoundShape,
-                                colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                    contentColor = MaterialTheme.colorScheme.onSurface
-                                )
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                                    contentDescription = null
-                                )
+                    }
+                ) { paddingValues ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(top = paddingValues.calculateTopPadding())
+                    ) {
+                        Crossfade(targetState = selectedTab, modifier = Modifier.fillMaxSize()) { tab ->
+                            when (tab) {
+                                0 -> SettingsTab(viewModel, onOpenCustomization = { showCustomization = true })
+                                1 -> AppsTab(viewModel)
                             }
                         }
-                    },
-                    scrollBehavior = scrollBehavior,
-                    colors = TopAppBarDefaults.largeTopAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        titleContentColor = MaterialTheme.colorScheme.onSurface,
-                        navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
-                        actionIconContentColor = MaterialTheme.colorScheme.onSurface
-                    )
-                )
-            }
-        ) { paddingValues ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = paddingValues.calculateTopPadding())
-            ) {
-                Crossfade(targetState = selectedTab, modifier = Modifier.fillMaxSize()) { tab ->
-                    when (tab) {
-                        0 -> SettingsTab(viewModel, onOpenCustomization = { showCustomization = true })
-                        1 -> AppsTab(viewModel)
                     }
                 }
-
+            },
+            overlay = {
                 HalcyonFloatingBottomBar(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
@@ -144,7 +150,7 @@ private fun SidebarSettingsContent(
                     )
                 }
             }
-        }
+        )
     }
 }
 
